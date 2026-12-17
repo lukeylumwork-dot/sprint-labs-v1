@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/client-portal",
+      "destination": "https://sprintlabs-client-portal.seelukey.chatgpt.site/client-portal",
+      "permanent": false
+    }
+  ]
+}
