@@ -76,24 +76,24 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sprint Labs · New site coming soon" },
+      { title: "Sprint Labs · AI-native product studio, London" },
       {
         name: "description",
-        content: "Sprint Labs is working on something new. Check back soon.",
+        content: "Ideas into working products, in days or weeks, not quarters.",
       },
       { name: "author", content: "Sprint Labs" },
-      { property: "og:title", content: "Sprint Labs · New site coming soon" },
+      { property: "og:title", content: "Sprint Labs · AI-native product studio, London" },
       {
         property: "og:description",
-        content: "Sprint Labs is working on something new. Check back soon.",
+        content: "Ideas into working products, in days or weeks, not quarters.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@sprintlabsUK" },
-      { name: "twitter:title", content: "Sprint Labs · New site coming soon" },
+      { name: "twitter:title", content: "Sprint Labs · AI-native product studio, London" },
       {
         name: "twitter:description",
-        content: "Sprint Labs is working on something new. Check back soon.",
+        content: "Ideas into working products, in days or weeks, not quarters.",
       },
       { property: "og:url", content: "https://sprintlabs.uk" },
       {
