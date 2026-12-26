@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import homeCss from "../components/home/home.css?url";
+import { Headline } from "../components/home/headline/Headline";
 import { ALL_PROJECTS } from "../components/work/data";
 
 const TITLE = "Sprint Labs · AI-native product studio, London";
@@ -38,16 +39,6 @@ const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "sev
 const TOTAL = NUMBER_WORDS[ALL_PROJECTS.length] ?? String(ALL_PROJECTS.length);
 
 const STATUS_DOT = { Live: "#ff5e00", "In development": "#e8c547", Prototype: "#8ab4ff" };
-
-// Speed bars behind "momentum.", furthest first. x and w place each bar at rest; dx and s move it
-// to the next bar's place, so every cycle ends exactly where it started.
-const TRAIL = [
-  { x: "0.585em", w: "0.022em", dx: "-0.13em", s: 0 },
-  { x: "0.43em", w: "0.048em", dx: "-0.155em", s: 0.458 },
-  { x: "0.255em", w: "0.085em", dx: "-0.175em", s: 0.565 },
-  { x: "0.045em", w: "0.135em", dx: "-0.21em", s: 0.63 },
-];
-const REPLAY_GAP_MS = 3300;
 
 const STEPS = [
   {
@@ -94,44 +85,6 @@ function Chevrons() {
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-// BUILD goes up letter by letter, then "momentum." charges in. Pointing at it or tapping it kicks
-// it off again. The timing lives in home.css, and nothing moves if the visitor prefers less motion.
-function Headline() {
-  const [kicks, setKicks] = useState(0);
-  const lastRun = useRef(0);
-  useEffect(() => {
-    lastRun.current = performance.now();
-  }, []);
-  const kick = () => {
-    if (performance.now() - lastRun.current < REPLAY_GAP_MS) return;
-    lastRun.current = performance.now();
-    setKicks((n) => n + 1);
-  };
-  return (
-    <h1 className="hm-h1" aria-label="BUILD momentum." onPointerEnter={kick}>
-      <span className="hm-build">
-        {[..."BUILD"].map((letter, i) => (
-          <span key={letter} className="hm-letter" style={{ "--i": i } as CSSProperties}>
-            {letter}
-          </span>
-        ))}
-      </span>{" "}
-      <span key={kicks} className={kicks ? "hm-mom hm-again" : "hm-mom"}>
-        <span className="hm-trail" aria-hidden="true">
-          {TRAIL.map((t) => (
-            <i
-              key={t.x}
-              style={{ "--x": t.x, "--w": t.w, "--dx": t.dx, "--s": t.s } as CSSProperties}
-            />
-          ))}
-          <i className="hm-next" style={{ "--x": "0.045em", "--w": "0.135em" } as CSSProperties} />
-        </span>
-        <span className="hm-word">momentum.</span>
-      </span>
-    </h1>
   );
 }
 

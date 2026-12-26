@@ -122,119 +122,36 @@ body {
 .hm-hero .hm-wrap {
   position: relative;
 }
-.hm-h1 {
-  font-weight: 900;
-  font-size: clamp(50px, 12.55vw, 181px);
-  letter-spacing: -0.05em;
-  line-height: 0.88;
-}
-.hm-h1 span {
-  display: block;
-}
-/* The one flourish: "momentum." is pushed to the right and leaves a trail behind it. */
-.hm-h1 .hm-mom {
-  position: relative;
-  width: max-content;
-  margin-left: auto;
-  color: var(--a);
-}
-/* Bars match the height of a lower-case letter and thin out with distance. */
-.hm-h1 .hm-trail i {
+/* The headline is drawn, not typeset. Its animation is in headline/BuildMomentum.tsx. */
+.hm-sr {
   position: absolute;
-  top: 0.262em;
-  right: calc(100% + var(--x));
-  width: var(--w);
-  height: 0.546em;
-  background: var(--a);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.hm-h1 .hm-build {
-  clip-path: inset(0 -1em);
-}
-.hm-h1 .hm-letter {
-  display: inline-block;
-}
-.hm-h1 .hm-trail i {
-  transform-origin: 100% 50%;
-}
-.hm-h1 .hm-trail .hm-next {
-  opacity: 0;
-}
-.hm-h1 .hm-word {
+.hm-art {
   position: relative;
+  z-index: 1;
+  display: block;
+  aspect-ratio: 11466 / 3316;
+  pointer-events: none;
 }
+.hm-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Hold the finished headline back for the animation, but show it anyway if that never loads. */
 @media (prefers-reduced-motion: no-preference) {
-  .hm-h1 .hm-letter {
-    animation: hm-rise 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--i) * 0.07s) backwards;
-  }
-  .hm-h1 .hm-mom {
-    --go: 0.45s;
-    transform-origin: 50% 80%;
-    animation: hm-charge 0.95s var(--go) backwards;
-  }
-  .hm-h1 .hm-again {
-    --go: 0s;
-    animation: hm-kick 0.75s ease-out;
-  }
-  /* The bars stream fast, then slow down and stop in their resting places. */
-  .hm-h1 .hm-trail i {
-    --move: hm-stream;
-    animation:
-      var(--move) 0.11s linear var(--go) 8,
-      var(--move) 0.16s linear calc(var(--go) + 0.88s) 3,
-      var(--move) 0.24s linear calc(var(--go) + 1.36s) 2,
-      var(--move) 0.36s linear calc(var(--go) + 1.84s) 1,
-      var(--move) 0.6s ease-out calc(var(--go) + 2.2s) 1;
-  }
-  .hm-h1 .hm-trail .hm-next {
-    --move: hm-peel;
+  .hm-art .hm-wait {
+    animation: hm-show 0s 3s backwards;
   }
 }
-@keyframes hm-rise {
+@keyframes hm-show {
   from {
-    transform: translateY(100%);
-  }
-}
-@keyframes hm-charge {
-  from {
-    transform: translateX(calc(-100% - 50vw)) skewX(-14deg);
-    animation-timing-function: cubic-bezier(0.25, 0.7, 0.4, 1);
-  }
-  62% {
-    transform: translateX(0.05em) skewX(-9deg);
-    animation-timing-function: ease-in-out;
-  }
-  82% {
-    transform: translateX(-0.01em) skewX(2.5deg);
-    animation-timing-function: ease-in-out;
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes hm-kick {
-  22% {
-    transform: translateX(-0.08em) skewX(4deg);
-  }
-  58% {
-    transform: translateX(0.05em) skewX(-9deg);
-  }
-  82% {
-    transform: translateX(-0.01em) skewX(2deg);
-  }
-}
-@keyframes hm-stream {
-  to {
-    transform: translateX(var(--dx)) scaleX(var(--s));
-  }
-}
-@keyframes hm-peel {
-  from {
-    opacity: 1;
-    transform: translateX(0.18em) scaleX(1.25);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    visibility: hidden;
   }
 }
 .hm-lede {
@@ -503,9 +420,6 @@ body {
   }
   .hm-hero {
     padding: 72px 0 64px;
-  }
-  .hm-h1 {
-    font-size: 14.2vw;
   }
   .hm-lede {
     margin-top: 32px;
