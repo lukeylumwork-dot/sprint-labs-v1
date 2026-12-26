@@ -71,6 +71,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
+// WhatsApp, LinkedIn and others cache this by address, so raise v whenever the picture changes.
+const SHARE_IMAGE = "https://sprintlabs.uk/brand/og-image.png?v=2";
+const SHARE_IMAGE_ALT =
+  "BUILD momentum. Ideas into working products, in days or weeks, not quarters. Sprint Labs.";
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -96,14 +101,12 @@ export const Route = createRootRoute({
         content: "Ideas into working products, in days or weeks, not quarters.",
       },
       { property: "og:url", content: "https://sprintlabs.uk" },
-      {
-        property: "og:image",
-        content: "https://sprintlabs.uk/brand/og-image.png",
-      },
-      {
-        name: "twitter:image",
-        content: "https://sprintlabs.uk/brand/og-image.png",
-      },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: SHARE_IMAGE_ALT },
+      { name: "twitter:image", content: SHARE_IMAGE },
+      { name: "twitter:image:alt", content: SHARE_IMAGE_ALT },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
