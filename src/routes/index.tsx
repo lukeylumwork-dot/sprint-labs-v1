@@ -1,18 +1,22 @@
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import homeCss from "../components/home/home.css?url";
+import { Headline } from "../components/home/headline/Headline";
+import { ALL_PROJECTS } from "../components/work/data";
+
+const TITLE = "Sprint Labs · AI-native product studio, London";
+const DESCRIPTION =
+  "Sprint Labs is an AI-native product studio in London, run by Luke. I turn ideas into working products in days or weeks, not quarters.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sprint Labs · New site coming soon" },
-      {
-        name: "description",
-        content: "Sprint Labs is working on something new. Check back soon.",
-      },
-      { property: "og:title", content: "Sprint Labs · New site coming soon" },
-      {
-        property: "og:description",
-        content: "Sprint Labs is working on something new. Check back soon.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [
       { rel: "canonical", href: "https://sprintlabs.uk" },
@@ -22,57 +26,225 @@ export const Route = createFileRoute("/")({
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap",
       },
+      { rel: "stylesheet", href: homeCss },
     ],
   }),
   component: Index,
 });
 
-const CSS = `
-:root{
-  --bg:#080808;
-  --t:#f0ece4; --t2:rgba(240,236,228,0.55);
-  --a:#ff5e00;
+const EMAIL = "luke@sprintlabs.uk";
+const CTA_EMAIL = `mailto:${EMAIL}?subject=Sprint%20Labs%20enquiry`;
+
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+const TOTAL = NUMBER_WORDS[ALL_PROJECTS.length] ?? String(ALL_PROJECTS.length);
+
+const STATUS_DOT = { Live: "#ff5e00", "In development": "#e8c547", Prototype: "#8ab4ff" };
+
+const STEPS = [
+  {
+    name: "Brief",
+    body: "We start with a conversation, not a form. You tell me what you're trying to achieve, and I ask the questions that find the real problem.",
+  },
+  {
+    name: "Build",
+    body: "I use AI-native tools and a lean process to move faster than a traditional agency. You see working software in days, not tickets and weekly stand-ups.",
+  },
+  {
+    name: "Ship",
+    body: "I put it live and hand it over cleanly. You own everything: the code, the design and the infrastructure. No lock-in.",
+  },
+];
+
+function project(id: string) {
+  const p = ALL_PROJECTS.find((x) => x.id === id);
+  if (!p) throw new Error(`Unknown project: ${id}`);
+  return p;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--t);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.soon{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-.wordmark{font-weight:800;font-size:20px;letter-spacing:-0.4px;margin-bottom:28px}
-.wordmark .a{color:var(--a)}
-.soon h1{font-weight:900;font-size:clamp(32px,6vw,64px);letter-spacing:-2px;line-height:1.05}
-.soon h1 .a{color:var(--a)}
-.soon p{margin-top:18px;font-size:16px;color:var(--t2);max-width:420px;line-height:1.6}
-.portal-entry{position:absolute;top:24px;right:clamp(18px,4vw,64px);display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;padding:11px 16px;border:1px solid #ffffff38;border-radius:9px;background:#ffffff05}
-.portal-entry svg{color:var(--a)}.portal-entry:hover,.portal-entry:focus-visible{border-color:var(--a)}
-@media (max-height:520px){.soon{padding-top:88px}}
-.soon .contact{margin-top:36px;font-size:14px;color:var(--t2)}
-.soon .contact a{color:var(--t);text-decoration:underline;text-underline-offset:3px}
-`;
+
+function Caption({ id }: { id: string }) {
+  const p = project(id);
+  return (
+    <div className="hm-cap">
+      <h3 className="hm-name">{p.name}</h3>
+      <span className="hm-status" style={{ "--dot": STATUS_DOT[p.status] } as CSSProperties}>
+        {p.status}
+      </span>
+      <p className="hm-line">{p.headline}</p>
+    </div>
+  );
+}
+
+function Chevrons() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l8 8-8 8M12 4l8 8-8 8"
+        stroke="currentColor"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function Index() {
   return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="soon">
-        <a className="portal-entry" href="/client-portal" rel="nofollow">
-          <svg width="15" height="17" viewBox="0 0 18 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <rect x="2" y="8" width="14" height="10" rx="2" />
-            <path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v3" />
-          </svg>
-          Client Portal
-        </a>
-        <div className="wordmark">
-          Sprint<span className="a">Labs.</span>
+    <div className="hm">
+      <nav className="hm-nav" aria-label="Main">
+        <div className="hm-wrap hm-nav-in">
+          <Link to="/" className="hm-mark">
+            Sprint<span className="hm-a">Labs.</span>
+          </Link>
+          <div className="hm-links">
+            <Link to="/work" className="hm-link">
+              Work
+            </Link>
+            <a href="#how" className="hm-link hm-wide">
+              How I work
+            </a>
+            <a href="/client-portal" rel="nofollow" className="hm-link">
+              <svg width="11" height="12" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+                <rect x="2" y="8" width="14" height="10" rx="2" stroke="currentColor" />
+                <path d="M5 8V6a4 4 0 0 1 8 0v2" stroke="currentColor" strokeWidth="2" />
+              </svg>
+              Client Portal
+            </a>
+            <a href={CTA_EMAIL} className="hm-navbtn hm-wide">
+              Email me
+            </a>
+          </div>
         </div>
-        <h1>
-          New site <span className="a">coming soon.</span>
-        </h1>
-        <p>We're building something new. Check back shortly.</p>
-        <div className="contact">
-          In the meantime, take a look at <Link to="/work">recent client work</Link> or reach out at{" "}
-          <a href="mailto:luke@sprintlabs.uk">luke@sprintlabs.uk</a>
+      </nav>
+
+      <main>
+        <header className="hm-hero">
+          <div className="hm-grid" aria-hidden="true" />
+          <div className="hm-wrap">
+            <Headline />
+            <div className="hm-lede">
+              <p>
+                I'm Luke. Sprint Labs is my AI-native product studio in London. I turn ideas into
+                working products in days or weeks, not quarters.
+              </p>
+              <div className="hm-acts">
+                <a href={CTA_EMAIL} className="hm-btn">
+                  Email me
+                </a>
+                <Link to="/work" className="hm-text">
+                  See the work
+                </Link>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section className="hm-work" aria-labelledby="work-h">
+          <div className="hm-wrap">
+            <div className="hm-head">
+              <h2 id="work-h" className="hm-h2">
+                Recent work
+              </h2>
+              <Link to="/work" className="hm-text">
+                See all {TOTAL} projects
+              </Link>
+            </div>
+            <div className="hm-projects">
+              <Link to="/work" hash="mentor-hub" className="hm-project hm-lead">
+                <div className="hm-shot">
+                  <img
+                    src="/work/mentor-hub.webp"
+                    width={1920}
+                    height={1200}
+                    alt="Mentor Hub dashboard showing match reports, welfare flags and this week's calendar"
+                  />
+                </div>
+                <Caption id="mentor-hub" />
+              </Link>
+              <Link to="/work" hash="founders-way" className="hm-project">
+                <div className="hm-shot hm-pair hm-screen">
+                  <img
+                    src="/work/founders-way.webp"
+                    width={1920}
+                    height={1200}
+                    loading="lazy"
+                    alt="The Founders' Way home page with a featured episode and the latest episodes"
+                  />
+                </div>
+                <Caption id="founders-way" />
+              </Link>
+              <Link to="/work" hash="gk-icon" className="hm-project">
+                <div className="hm-shot hm-pair">
+                  <div className="hm-phone">
+                    <img
+                      src="/work/gk-icon.webp"
+                      width={780}
+                      height={1688}
+                      loading="lazy"
+                      alt="GK Icon app home screen with a training streak and today's drill"
+                    />
+                  </div>
+                </div>
+                <Caption id="gk-icon" />
+              </Link>
+            </div>
+            <Link to="/work" className="hm-text hm-narrow hm-all">
+              See all {TOTAL} projects
+            </Link>
+          </div>
+        </section>
+
+        <section id="how" className="hm-how" aria-labelledby="how-h">
+          <div className="hm-wrap">
+            <h2 id="how-h" className="hm-h2">
+              How I work
+            </h2>
+            <ol className="hm-steps">
+              {STEPS.map((s, i) => (
+                <li key={s.name} className="hm-step">
+                  <h3>
+                    {s.name}
+                    {i < STEPS.length - 1 && <Chevrons />}
+                  </h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="hm-end" aria-labelledby="end-h">
+          <div className="hm-wrap hm-end-in">
+            <h2 id="end-h">
+              Ready to build <span className="hm-a">momentum?</span>
+            </h2>
+            <div>
+              <p>
+                Tell me what you're trying to build. I'll give you a straight view on what's
+                possible, how long it takes and what it costs. You deal with me directly, from first
+                email to handover.
+              </p>
+              <div className="hm-acts">
+                <a href={CTA_EMAIL} className="hm-btn">
+                  Email me
+                </a>
+                <a href={CTA_EMAIL} className="hm-text">
+                  {EMAIL}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="hm-foot">
+        <div className="hm-wrap hm-foot-in">
+          <span className="hm-mark">
+            Sprint<span className="hm-a">Labs.</span>
+          </span>
+          <span>© {new Date().getFullYear()} Sprint Labs, North London</span>
         </div>
-      </div>
-    </>
+      </footer>
+    </div>
   );
 }
