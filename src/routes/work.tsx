@@ -107,8 +107,8 @@ function Work() {
             <Reveal delay={140}>
               <p className="hero-sub">
                 Real software for a top football agency and an entrepreneur. Every project below has
-                a working preview you can click through, plus how they worked before, what I built
-                and what changed.
+                a preview, most of them clickable, plus how they worked before, what I built and
+                what changed.
               </p>
             </Reveal>
             <Reveal delay={220} className="hero-stats">
