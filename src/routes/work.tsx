@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import workCss from "../components/work/work.css?url";
 import { CLIENTS, HERO_STATS } from "../components/work/data";
 import { CaseStudy } from "../components/work/CaseStudy";
-import { MetricValue, Reveal, ScrollProgress, StatusPill } from "../components/work/ui";
+import { Reveal, ScrollProgress, StatusPill } from "../components/work/ui";
 
 const TITLE = "Client work · Sprint Labs";
 const DESCRIPTION =
@@ -114,9 +114,7 @@ function Work() {
             <Reveal delay={220} className="hero-stats">
               {HERO_STATS.map((s) => (
                 <div key={s.label} className="hs">
-                  <div className="hs-num">
-                    <MetricValue m={s} />
-                  </div>
+                  <div className="hs-num">{s.value}</div>
                   <div className="hs-lbl">{s.label}</div>
                 </div>
               ))}
