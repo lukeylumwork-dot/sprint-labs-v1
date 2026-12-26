@@ -153,10 +153,10 @@ function Index() {
               <Link to="/work" hash="mentor-hub" className="hm-project hm-lead">
                 <div className="hm-shot">
                   <img
-                    src="/work/mentor-hub.webp"
+                    src="/work/mentor-hub-dashboard.webp"
                     width={1920}
                     height={1200}
-                    alt="Mentor Hub dashboard showing match reports, welfare flags and this week's calendar"
+                    alt="Mentor Hub dashboard showing duty of care, rep agreements and quick logging for a team of mentors"
                   />
                 </div>
                 <Caption id="mentor-hub" />
@@ -177,11 +177,11 @@ function Index() {
                 <div className="hm-shot hm-pair">
                   <div className="hm-phone">
                     <img
-                      src="/work/gk-icon.webp"
+                      src="/work/gk-icon-home.webp"
                       width={780}
-                      height={1688}
+                      height={1691}
                       loading="lazy"
-                      alt="GK Icon app home screen with a training streak and today's drill"
+                      alt="GK Icon app home screen with the video of the day, a goalkeeper making a diving save"
                     />
                   </div>
                 </div>
