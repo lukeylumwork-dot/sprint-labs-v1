@@ -149,11 +149,13 @@ function ScaledCanvas({ device, children }: { device: Device; children: ReactNod
 function Viewer({
   device,
   name,
+  still,
   onClose,
   children,
 }: {
   device: Device;
   name: string;
+  still: boolean;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -194,7 +196,7 @@ function Viewer({
       <div className="viewer-bar">
         <div className="viewer-title">
           {name}
-          <span>Interactive preview</span>
+          <span>{still ? "Real screen, sample data" : "Interactive preview"}</span>
         </div>
         <button ref={closeRef} type="button" className="viewer-close" onClick={onClose}>
           Close ✕
@@ -218,19 +220,23 @@ function Viewer({
 
 export function Stage({
   project,
+  still = false,
   children,
 }: {
   project: Pick<Project, "device" | "name" | "id">;
+  /** A picture of the real product rather than something to click around. */
+  still?: boolean;
   children: ReactNode;
 }) {
   const { device, name } = project;
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const label = still ? `Screen from ${name}` : `Interactive preview of ${name}`;
   const top = (
     <div className="stage-top">
       <div className="stage-hint" aria-hidden="true">
         <span className="pulse" />
-        Interactive preview · click around
+        {still ? "Real screen · sample data" : "Interactive preview · click around"}
       </div>
       <button type="button" className="expand-btn" onClick={() => setOpen(true)}>
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -246,18 +252,18 @@ export function Stage({
     </div>
   );
   const viewer = open ? (
-    <Viewer device={device} name={name} onClose={close}>
+    <Viewer device={device} name={name} still={still} onClose={close}>
       {children}
     </Viewer>
   ) : null;
   if (device === "phone") {
     return (
-      <figure className="stage stage-phone" aria-label={`Interactive preview of ${name}`}>
+      <figure className="stage stage-phone" aria-label={label}>
         {top}
         <div className="phone">
           <div className="phone-screen">
             <ScaledCanvas device="phone">{children}</ScaledCanvas>
-            <div className="phone-island" aria-hidden="true" />
+            {!still && <div className="phone-island" aria-hidden="true" />}
           </div>
         </div>
         {viewer}
@@ -266,7 +272,7 @@ export function Stage({
   }
   if (device === "tablet") {
     return (
-      <figure className="stage stage-tablet" aria-label={`Interactive preview of ${name}`}>
+      <figure className="stage stage-tablet" aria-label={label}>
         {top}
         <div className="tablet">
           <div className="tablet-screen">
@@ -282,7 +288,7 @@ export function Stage({
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
   return (
-    <figure className="stage stage-browser" aria-label={`Interactive preview of ${name}`}>
+    <figure className="stage stage-browser" aria-label={label}>
       {top}
       <div className="browser">
         <div className="browser-bar" aria-hidden="true">

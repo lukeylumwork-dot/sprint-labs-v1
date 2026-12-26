@@ -1,6 +1,6 @@
 import type { Project } from "./data";
 import { BeforeAfter, Metrics, Process, Reveal, Stage, StatusPill } from "./ui";
-import { MOCKUPS } from "./mockups";
+import { MOCKUPS, STILLS } from "./mockups";
 
 export function CaseStudy({
   project,
@@ -14,6 +14,7 @@ export function CaseStudy({
   clientWho: string;
 }) {
   const Mockup = MOCKUPS[project.id];
+  const still = STILLS[project.id];
   const num = String(index + 1).padStart(2, "0");
   const head = (
     <Reveal as="header" className="cs-head">
@@ -37,7 +38,11 @@ export function CaseStudy({
       </div>
     </Reveal>
   );
-  const stage = Mockup ? (
+  const stage = still ? (
+    <Stage project={project} still>
+      <img className="still" loading="lazy" {...still} />
+    </Stage>
+  ) : Mockup ? (
     <Stage project={project}>
       <Mockup />
     </Stage>
