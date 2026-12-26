@@ -437,7 +437,7 @@ const FEED: FeedItem[] = [
     kind: "assessment",
     keeper: "okafor",
     verb: "assessed",
-    text: "Third live viewing. Now the most press-resistant keeper on our list: 11 of 12 passes under pressure found a teammate, and he swept twice beyond the box.",
+    text: "Third live viewing. Now the most press-resistant goalkeeper on our list: 11 of 12 passes under pressure found a teammate, and he swept twice beyond the box.",
     meta: "Northbridge FC 2–1 Harbour Athletic",
     grade: 84,
     builds: "Builds on Hannah Clarke's assessment · 3 Oct",
@@ -984,7 +984,7 @@ export default function ScoutingHubMockup() {
         <div className="mk-sh-search" role="search">
           <Icon n="search" s={15} />
           <span className="mk-sh-q">
-            sweeper keeper <b>height:1.88+</b> left foot
+            sweeper GK <b>height:1.88+</b> left foot
             <span className="mk-sh-caret" />
           </span>
           <span className="mk-sh-qn">12 results</span>
@@ -1046,7 +1046,7 @@ export default function ScoutingHubMockup() {
             }}
           >
             <Icon n="bookmark" s={14} />
-            Left-footed keepers
+            Left-footed GKs
           </button>
           <button
             type="button"
@@ -1247,7 +1247,8 @@ export default function ScoutingHubMockup() {
                   <div>
                     <h1 className="mk-sh-h1">Goalkeepers</h1>
                     <p className="mk-sh-sub">
-                      <b>{rows.length}</b> of 12 search results · 412 keepers in the shared database
+                      <b>{rows.length}</b> of 12 search results · 412 goalkeepers in the shared
+                      database
                     </p>
                   </div>
                   <div className="mk-sh-acts">
@@ -1318,7 +1319,7 @@ export default function ScoutingHubMockup() {
                   <div className="mk-sh-tr mk-sh-th" role="row">
                     <span />
                     <div className="mk-sh-cols">
-                      <span>Keeper</span>
+                      <span>Goalkeeper</span>
                       {(
                         [
                           ["age", "Age"],
@@ -1414,7 +1415,7 @@ export default function ScoutingHubMockup() {
                   ))}
                   {!rows.length && (
                     <div className="mk-sh-empty">
-                      <b>No keepers match these filters</b>
+                      <b>No goalkeepers match these filters</b>
                       Try widening the age range or clearing a league.
                     </div>
                   )}
@@ -1546,7 +1547,7 @@ export default function ScoutingHubMockup() {
                             className="mk-sh-addc"
                             onClick={() => setView("database")}
                           >
-                            <Icon n="plus" s={13} /> Star a keeper to add
+                            <Icon n="plus" s={13} /> Star a GK to add
                           </button>
                         )}
                       </div>
@@ -1641,7 +1642,7 @@ export default function ScoutingHubMockup() {
                       [
                         ["Assessments", "23", "+6", [3, 5, 4, 6, 5, 8, 7]],
                         ["Profiles updated", "41", "+12", [4, 6, 5, 7, 9, 8, 11]],
-                        ["New keepers", "7", "+2", [1, 0, 2, 1, 1, 0, 2]],
+                        ["New goalkeepers", "7", "+2", [1, 0, 2, 1, 1, 0, 2]],
                         ["Matches covered", "15", "+3", [2, 1, 3, 2, 4, 1, 2]],
                       ] as [string, string, string, number[]][]
                     ).map(([l, v, d, pts]) => {
@@ -2037,7 +2038,7 @@ function Profile({
       </div>
 
       <div>
-        <div className="mk-sh-fl">Similar keepers</div>
+        <div className="mk-sh-fl">Similar goalkeepers</div>
         <div className="mk-sh-sim">
           {similar.map(({ x, d }) => (
             <button type="button" className="mk-sh-simc" key={x.id} onClick={() => onOpen(x.id)}>

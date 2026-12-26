@@ -769,7 +769,7 @@ const ADD_TEXT: Record<NoteKind, string> = {
   "Key moment": "Won a free kick on the edge of the box after a quick one-two.",
   Chance: "Cut inside onto his left foot, curled effort just wide.",
   Defensive: "Blocked a cross in his own half to help see the game out.",
-  Note: "Still sprinting late on. Pressed the keeper twice in stoppage time.",
+  Note: "Still sprinting late on. Pressed the goalkeeper twice in stoppage time.",
 };
 
 const REPORT_PLAYERS = ["lb", "tl", "to"];
