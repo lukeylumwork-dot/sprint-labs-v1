@@ -266,7 +266,7 @@ ol {
 .hero-stats {
   margin-top: 64px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--b);
 }
 .hs {
@@ -299,22 +299,12 @@ ol {
   line-height: 1.45;
   max-width: 180px;
 }
-@media (max-width: 800px) {
-  .hero-stats {
-    grid-template-columns: 1fr 1fr;
-  }
+@media (max-width: 640px) {
   .hs {
-    padding: 22px 16px 24px 0;
+    padding: 22px 10px 24px 0;
   }
   .hs + .hs {
-    padding-left: 0;
-  }
-  .hs:nth-child(2n) {
-    border-right: 0;
-    padding-left: 16px;
-  }
-  .hs:nth-child(n + 3) {
-    border-top: 1px solid var(--b);
+    padding-left: 14px;
   }
 }
 .marquee {
@@ -365,7 +355,7 @@ ol {
 }
 .idx-row {
   display: grid;
-  grid-template-columns: 56px minmax(170px, 1.3fr) 1fr 1.1fr 1fr 130px 24px;
+  grid-template-columns: 56px minmax(170px, 1.3fr) 1fr 1.3fr 130px 24px;
   align-items: center;
   gap: 16px;
   padding: 20px 8px;
@@ -408,11 +398,6 @@ ol {
   font-size: 13px;
   color: var(--t2);
 }
-.idx-ship {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--t2);
-}
 .idx-go {
   color: var(--t3);
   transition:
@@ -428,12 +413,11 @@ ol {
     grid-template-columns: 40px 1fr auto;
     row-gap: 6px;
   }
-  .idx-kind,
   .idx-who,
   .idx-go {
     display: none;
   }
-  .idx-ship {
+  .idx-kind {
     grid-column: 2;
     grid-row: 2;
   }
@@ -630,10 +614,6 @@ ol {
   border-color: var(--b2);
   background: transparent;
 }
-.bolt {
-  font-size: 12px;
-  filter: saturate(1.4);
-}
 .cs-stagewrap {
   margin-top: 56px;
 }
@@ -687,6 +667,19 @@ ol {
   .cs-lower {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+}
+
+/* No confirmed results yet: the build story takes the full width. */
+.cs-lower.solo {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+@media (min-width: 961px) {
+  .cs-lower.solo .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
   }
 }
 
@@ -1023,7 +1016,7 @@ ol {
   margin-bottom: 28px;
 }
 .tl-seg {
-  flex-basis: 0;
+  flex: 1 1 0;
   min-width: 0;
 }
 .tl-bar {
@@ -1056,13 +1049,6 @@ ol {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.tl-dur {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--t3);
-  margin-top: 3px;
-  white-space: nowrap;
-}
 @media (max-width: 640px) {
   .tl-seg {
     min-width: 62px;
@@ -1071,10 +1057,6 @@ ol {
     font-size: 12px;
     white-space: normal;
     overflow: visible;
-  }
-  .tl-dur {
-    font-size: 10px;
-    white-space: normal;
   }
 }
 .steps {
@@ -1210,82 +1192,6 @@ ol {
     grid-template-columns: 1fr;
   }
 }
-.race {
-  margin-top: 48px;
-  display: grid;
-  gap: 14px;
-}
-.race-row {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  align-items: center;
-  gap: 20px;
-}
-.race-lbl {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--t2);
-}
-.race-track {
-  height: 40px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--b);
-  overflow: hidden;
-}
-.race-bar {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  font-family: var(--mono);
-  font-size: 12px;
-  white-space: nowrap;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  transition: transform 1.4s var(--ease) 0.2s;
-}
-.race-bar span {
-  opacity: 0;
-  transition: opacity 0.4s 1.2s;
-}
-.race.in .race-bar {
-  transform: none;
-}
-.race.in .race-bar span {
-  opacity: 1;
-}
-.race-bar.slow {
-  width: 100%;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.06) 0 8px,
-    rgba(255, 255, 255, 0.03) 8px 16px
-  );
-  color: var(--t2);
-  transition-duration: 2.6s;
-}
-.race-bar.fast {
-  width: 22%;
-  min-width: 150px;
-  background: linear-gradient(90deg, var(--a), var(--a2));
-  color: #0b0b0b;
-  font-weight: 600;
-}
-@media (scripting: none) {
-  .race-bar,
-  .race-bar span {
-    transform: none;
-    opacity: 1;
-  }
-}
-@media (max-width: 640px) {
-  .race-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-
 /* CTA */
 .cta {
   border-top: 1px solid var(--b);

@@ -107,8 +107,8 @@ function Work() {
             <Reveal delay={140}>
               <p className="hero-sub">
                 Real software for a top football agency and an entrepreneur. Every project below has
-                a working preview you can click through, plus how they worked before, what I built,
-                how fast it shipped and what changed.
+                a working preview you can click through, plus how they worked before, what I built
+                and what changed.
               </p>
             </Reveal>
             <Reveal delay={220} className="hero-stats">
@@ -155,7 +155,6 @@ function Work() {
                     <span className="idx-name">{p.name}</span>
                     <span className="idx-kind">{p.kind}</span>
                     <span className="idx-who">{who}</span>
-                    <span className="idx-ship">{p.shipped}</span>
                     <StatusPill status={p.status} />
                     <span className="idx-go" aria-hidden="true">
                       ↓
@@ -212,26 +211,6 @@ function Work() {
                 </Reveal>
               ))}
             </ol>
-            <Reveal className="race">
-              <div className="race-row">
-                <div className="race-lbl">Typical agency build</div>
-                <div className="race-track">
-                  <div className="race-bar slow">
-                    <span>3 to 6 months</span>
-                  </div>
-                </div>
-              </div>
-              <div className="race-row">
-                <div className="race-lbl">
-                  Sprint<span className="a">Labs.</span>
-                </div>
-                <div className="race-track">
-                  <div className="race-bar fast">
-                    <span>1 to 5 weeks</span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
           </div>
         </section>
       </main>

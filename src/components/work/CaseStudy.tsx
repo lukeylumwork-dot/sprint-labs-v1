@@ -31,12 +31,6 @@ export function CaseStudy({
       <p className="cs-headline">{project.headline}</p>
       <p className="cs-summary">{project.summary}</p>
       <div className="cs-facts">
-        <span className="fact">
-          <span className="bolt" aria-hidden="true">
-            ⚡
-          </span>
-          {project.shipped}
-        </span>
         <span className="fact muted">
           For {clientWho.charAt(0).toLowerCase() + clientWho.slice(1)}
         </span>
@@ -54,6 +48,18 @@ export function CaseStudy({
         <li key={s}>{s}</li>
       ))}
     </ul>
+  );
+
+  const lower = (
+    <div className={`cs-lower${project.metrics ? "" : " solo"}`}>
+      <Reveal>
+        <Process project={project} />
+      </Reveal>
+      <Reveal delay={100}>
+        {project.metrics && <Metrics metrics={project.metrics} />}
+        {stack}
+      </Reveal>
+    </div>
   );
 
   // Phone previews sit beside the story; browser and tablet previews run full width.
@@ -76,15 +82,7 @@ export function CaseStudy({
             <BeforeAfter project={project} />
           </Reveal>
         </div>
-        <div className="cs-lower">
-          <Reveal>
-            <Process project={project} />
-          </Reveal>
-          <Reveal delay={100}>
-            <Metrics project={project} />
-            {stack}
-          </Reveal>
-        </div>
+        {lower}
       </article>
     );
   }
@@ -105,15 +103,7 @@ export function CaseStudy({
       <Reveal>
         <BeforeAfter project={project} />
       </Reveal>
-      <div className="cs-lower">
-        <Reveal>
-          <Process project={project} />
-        </Reveal>
-        <Reveal delay={100}>
-          <Metrics project={project} />
-          {stack}
-        </Reveal>
-      </div>
+      {lower}
     </article>
   );
 }
