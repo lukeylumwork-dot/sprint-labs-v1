@@ -7,7 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
-import type { Device, Metric, Phase, Project } from "./data";
+import type { Device, Metric, Project } from "./data";
 
 /** True once the element has scrolled into view (stays true). */
 function useInView<T extends Element>(rootMargin = "0px 0px -12% 0px") {
@@ -372,27 +372,16 @@ export function BeforeAfter({ project }: { project: Project }) {
 
 export function Process({ project }: { project: Project }) {
   const [ref, seen] = useInView<HTMLDivElement>();
-  const total = project.timeline.reduce((s, p) => s + p.days, 0);
   return (
     <div className="proc" ref={ref}>
       <div className="blk-label">How it got built</div>
       <div className={`tl${seen ? " go" : ""}`}>
-        {project.timeline.map((ph: Phase, i) => (
-          <div
-            key={ph.label}
-            className="tl-seg"
-            style={
-              {
-                flexGrow: Math.max(ph.days, total * 0.2),
-                "--i": i,
-              } as CSSProperties
-            }
-          >
+        {project.phases.map((phase, i) => (
+          <div key={phase} className="tl-seg" style={{ "--i": i } as CSSProperties}>
             <div className="tl-bar">
               <span />
             </div>
-            <div className="tl-name">{ph.label}</div>
-            <div className="tl-dur">{ph.duration}</div>
+            <div className="tl-name">{phase}</div>
           </div>
         ))}
       </div>
@@ -408,16 +397,12 @@ export function Process({ project }: { project: Project }) {
   );
 }
 
-export function Metrics({ project }: { project: Project }) {
-  const isTarget = project.metricsLabel === "Targets";
+export function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
     <div className="mx">
-      <div className="blk-label">
-        {project.metricsLabel}
-        {isTarget && <span className="blk-note"> · goals for the finished build</span>}
-      </div>
-      <div className={`mx-grid n${project.metrics.length}`}>
-        {project.metrics.map((m) => (
+      <div className="blk-label">Impact</div>
+      <div className={`mx-grid n${metrics.length}`}>
+        {metrics.map((m) => (
           <div key={m.label} className="mx-cell">
             <div className="mx-num">
               <MetricValue m={m} />

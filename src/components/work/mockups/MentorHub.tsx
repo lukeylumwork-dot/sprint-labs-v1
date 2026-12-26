@@ -1706,8 +1706,8 @@ export default function MentorHubMockup() {
             <p>
               Wednesday 28 October 2026 ·{" "}
               {role === "Mentor"
-                ? "4 of your keepers play this weekend"
-                : "Team overview · 3 mentors, 10 keepers, 3 reports to sign off"}
+                ? "4 of your goalkeepers play this weekend"
+                : "Team overview · 3 mentors, 10 goalkeepers, 3 reports to sign off"}
             </p>
           </div>
           <div className="acts">
@@ -1758,7 +1758,7 @@ export default function MentorHubMockup() {
         <div className="kpis">
           <div className="card kpi">
             <div className="kl">
-              <Icon name="roster" /> Keepers
+              <Icon name="roster" /> Goalkeepers
             </div>
             <div className="kv num">
               <b>10</b>
@@ -1792,7 +1792,7 @@ export default function MentorHubMockup() {
             </div>
             <div className="kv num">
               <b>{flagged.length}</b>
-              <span>keepers</span>
+              <span>goalkeepers</span>
               <span className="spk">
                 <Spark
                   pts={[1, 2, 2, 1, 3, 2, 4, 3, Math.max(flagged.length, 0)]}
@@ -1837,7 +1837,7 @@ export default function MentorHubMockup() {
             </div>
             <div className="rhead">
               <span />
-              <span>Keeper · fixture</span>
+              <span>Goalkeeper · fixture</span>
               <span>Mentor</span>
               <span>Score</span>
               <span />
@@ -1954,16 +1954,16 @@ export default function MentorHubMockup() {
               <button
                 type="button"
                 className="btn gh"
-                onClick={() => setToast("Roster exported to CSV (10 keepers)")}
+                onClick={() => setToast("Roster exported to CSV (10 goalkeepers)")}
               >
                 Export
               </button>
               <button
                 type="button"
                 className="btn pri"
-                onClick={() => setToast("Add keeper opens the onboarding form in the full app")}
+                onClick={() => setToast("Add goalkeeper opens the onboarding form in the full app")}
               >
-                <Icon name="plus" size={15} /> Add keeper
+                <Icon name="plus" size={15} /> Add goalkeeper
               </button>
             </div>
           </div>
@@ -1973,8 +1973,8 @@ export default function MentorHubMockup() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search keepers or clubs"
-                aria-label="Search keepers or clubs"
+                placeholder="Search goalkeepers or clubs"
+                aria-label="Search goalkeepers or clubs"
               />
             </label>
             <div className="seg" role="group" aria-label="Filter by level">
@@ -1990,11 +1990,11 @@ export default function MentorHubMockup() {
                 </button>
               ))}
             </div>
-            <span className="hint">Sorted by surname · click a keeper for profile</span>
+            <span className="hint">Sorted by surname · click a goalkeeper for profile</span>
           </div>
           <div className="card tbl">
             <div className="tr thd">
-              <span>Keeper</span>
+              <span>Goalkeeper</span>
               <span>Age</span>
               <span>Club</span>
               <span>Level</span>
@@ -2003,7 +2003,7 @@ export default function MentorHubMockup() {
               <span>Report score</span>
               <span>Welfare</span>
             </div>
-            {rows.length === 0 && <div className="empty">No keepers match “{query}”</div>}
+            {rows.length === 0 && <div className="empty">No goalkeepers match “{query}”</div>}
             {rows.map((k) => {
               const s = avg(k.pillars);
               return (
@@ -2404,7 +2404,9 @@ export default function MentorHubMockup() {
         <div className="ph">
           <div>
             <h1>Duty of care</h1>
-            <p>Fortnightly wellbeing check-ins, safeguarding and family contact for every keeper</p>
+            <p>
+              Fortnightly wellbeing check-ins, safeguarding and family contact for every goalkeeper
+            </p>
           </div>
           <div className="acts">
             <button
@@ -2476,7 +2478,7 @@ export default function MentorHubMockup() {
                   </span>
                 )}
                 {f === "all"
-                  ? "All keepers"
+                  ? "All goalkeepers"
                   : f === "red"
                     ? "Action"
                     : f === "amber"
@@ -2499,7 +2501,7 @@ export default function MentorHubMockup() {
         </div>
         <div className="card tbl">
           <div className="dr dhd">
-            <span>Keeper</span>
+            <span>Goalkeeper</span>
             {CHECK_COLS.map((c) => (
               <span key={c}>{c}</span>
             ))}
@@ -2681,7 +2683,7 @@ export default function MentorHubMockup() {
         <div className="ur thd">
           <span>Name</span>
           <span>Role</span>
-          <span>Keepers</span>
+          <span>GKs</span>
           <span>Last active</span>
           <span>2FA</span>
           <span>Status</span>
@@ -2764,7 +2766,7 @@ export default function MentorHubMockup() {
         <div className="sbfoot">
           <div className="rolelab">
             <span>Viewing as</span>
-            <span>{role === "Mentor" ? "4 keepers" : "All keepers"}</span>
+            <span>{role === "Mentor" ? "4 goalkeepers" : "All goalkeepers"}</span>
           </div>
           <div className="roles" role="group" aria-label="Role">
             {(["Mentor", "Manager", "Admin"] as Role[]).map((r) => (
@@ -2802,10 +2804,10 @@ export default function MentorHubMockup() {
           <button
             type="button"
             className="search"
-            onClick={() => setToast("Search covers keepers, reports and notes in the full app")}
+            onClick={() => setToast("Search covers goalkeepers, reports and notes in the full app")}
           >
             <Icon name="search" size={15} />
-            Search keepers, reports, notes
+            Search GKs, reports, notes
             <span className="kbd">⌘K</span>
           </button>
           <button

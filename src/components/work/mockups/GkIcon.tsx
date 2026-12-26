@@ -71,8 +71,8 @@ interface Session {
 /* ------------------------------------------------------------------ */
 
 const COACHES: Record<string, Coach> = {
-  MH: { name: "Marcus Hale", role: "Ex-Championship keeper", initials: "MH", tone: "lime" },
-  SL: { name: "Sofia Lindqvist", role: "Pro keeper coach", initials: "SL", tone: "violet" },
+  MH: { name: "Marcus Hale", role: "Ex-Championship GK", initials: "MH", tone: "lime" },
+  SL: { name: "Sofia Lindqvist", role: "Pro GK coach", initials: "SL", tone: "violet" },
   KA: { name: "Kwame Asante", role: "Academy GK lead", initials: "KA", tone: "white" },
   DM: { name: "Dan Mercer", role: "U18 goalkeeper coach", initials: "DM", tone: "violet" },
 };
@@ -1350,7 +1350,7 @@ function Learn({
       <div className="mk-gk-head">
         <div>
           <h1 className="mk-gk-h1">Learn</h1>
-          <p className="mk-gk-sub">Courses from professional keepers</p>
+          <p className="mk-gk-sub">Courses from professional goalkeepers</p>
         </div>
         <button type="button" className="mk-gk-icbtn" aria-label="Search courses">
           <Ico d={I.search} size={20} />
@@ -1780,7 +1780,7 @@ function Live({
               <i /> LIVE NOW
             </span>
             <span className="mk-gk-tag">
-              <Ico d={I.users} size={13} /> {inRoom ? 47 : 46} keepers
+              <Ico d={I.users} size={13} /> {inRoom ? 47 : 46} GKs
             </span>
           </div>
           <div>

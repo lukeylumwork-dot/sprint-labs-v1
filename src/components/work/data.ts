@@ -3,9 +3,9 @@
 // Clients are deliberately anonymised: describe who they are, never name them.
 // Product names stay; client names, client domains and outbound links do not.
 //
-// IMPORTANT: every number in `metrics`, `timeline` and `HERO_STATS` is a
-// placeholder estimate. Confirm each one against real client data before
-// this page goes live.
+// IMPORTANT: this page is live. Impact figures, build times and targets were
+// removed on 26 December 2026 because they were unconfirmed estimates. Only add
+// `metrics` to a project once each number is confirmed with the client.
 
 export type Status = "Live" | "In development" | "Prototype";
 export type Device = "browser" | "tablet" | "phone";
@@ -19,8 +19,6 @@ export type Metric = {
   label: string;
 };
 
-export type Phase = { label: string; detail: string; days: number; duration: string };
-
 export type Project = {
   id: string;
   name: string;
@@ -33,21 +31,13 @@ export type Project = {
   before: { title: string; tools: string[]; pains: string[] };
   after: { title: string; wins: string[] };
   built: string[];
-  timeline: Phase[];
-  shipped: string;
-  metricsLabel: string;
-  metrics: Metric[];
+  phases: string[];
+  /** Confirmed results only. Leave out until there are real numbers. */
+  metrics?: Metric[];
   stack: string[];
 };
 
 export type Client = { id: string; label: string; who: string; about: string; projects: Project[] };
-
-export const HERO_STATS: Metric[] = [
-  { value: 7, label: "Products designed and built" },
-  { value: 4, label: "Live in production today" },
-  { value: 4, suffix: " wks", label: "Average brief to live" },
-  { value: 20, suffix: "+", label: "Spreadsheets, chats and docs retired" },
-];
 
 export const CLIENTS: Client[] = [
   {
@@ -78,7 +68,7 @@ export const CLIENTS: Client[] = [
             "Shared drive folders",
           ],
           pains: [
-            "No single view of a keeper's season",
+            "No single view of a goalkeeper's season",
             "Reports emailed around and lost",
             "Welfare checks easy to miss",
           ],
@@ -86,7 +76,7 @@ export const CLIENTS: Client[] = [
         after: {
           title: "After",
           wins: [
-            "One roster with every keeper's full history",
+            "One roster with every goalkeeper's full history",
             "Match reports scored on the agency's seven pillars",
             "Duty-of-care status visible at a glance",
             "Calendar, media library and bulletin boards built in",
@@ -96,33 +86,10 @@ export const CLIENTS: Client[] = [
         built: [
           "Ran discovery sessions with mentors and management",
           "Turned the seven-pillar framework into a scoring model",
-          "Clickable prototype in week one, iterated with the team",
+          "Clickable prototype, iterated with the team",
           "Built, migrated the roster and trained the mentors",
         ],
-        timeline: [
-          {
-            label: "Discover",
-            detail: "Workshops and process mapping",
-            days: 3,
-            duration: "3 days",
-          },
-          {
-            label: "Prototype",
-            detail: "Clickable, tested with mentors",
-            days: 5,
-            duration: "1 week",
-          },
-          { label: "Build", detail: "Production app, roles, data", days: 15, duration: "3 weeks" },
-          { label: "Launch", detail: "Migration and training", days: 2, duration: "2 days" },
-        ],
-        shipped: "Brief to live in 5 weeks",
-        metricsLabel: "Impact",
-        metrics: [
-          { value: 70, suffix: "%", label: "Faster to write and file a match report" },
-          { display: "6 → 1", label: "Tools replaced by one platform" },
-          { value: 8, suffix: " hrs", label: "Admin saved per mentor, every month" },
-          { value: 100, suffix: "%", label: "Keepers with live duty-of-care status" },
-        ],
+        phases: ["Discover", "Prototype", "Build", "Launch"],
         stack: ["React", "TanStack Start", "Supabase", "Vercel"],
       },
       {
@@ -145,7 +112,7 @@ export const CLIENTS: Client[] = [
             "Phone calls",
           ],
           pains: [
-            "The same keeper scouted twice",
+            "The same goalkeeper scouted twice",
             "Knowledge lost when a scout moved on",
             "Shortlists out of date the day they were sent",
           ],
@@ -153,42 +120,19 @@ export const CLIENTS: Client[] = [
         after: {
           title: "After",
           wins: [
-            "One shared database of keeper profiles",
+            "One shared database of goalkeeper profiles",
             "Structured assessments everyone scores the same way",
             "Match reports linked to every profile",
             "Search and filter a shortlist in seconds",
           ],
         },
         built: [
-          "Mapped how the scouts actually assess a keeper",
+          "Mapped how the scouts actually assess a goalkeeper",
           "Designed one assessment format for the whole team",
           "Built search, shortlists and profile history",
           "Imported existing notes so nothing started from zero",
         ],
-        timeline: [
-          {
-            label: "Discover",
-            detail: "Shadowed the scouting process",
-            days: 2,
-            duration: "2 days",
-          },
-          {
-            label: "Prototype",
-            detail: "Profile and assessment flows",
-            days: 4,
-            duration: "4 days",
-          },
-          { label: "Build", detail: "Database, search, reports", days: 12, duration: "2.5 weeks" },
-          { label: "Launch", detail: "Data import and onboarding", days: 2, duration: "2 days" },
-        ],
-        shipped: "Brief to live in 4 weeks",
-        metricsLabel: "Impact",
-        metrics: [
-          { value: 3, suffix: "×", label: "More keepers tracked across the network" },
-          { value: 60, suffix: "%", label: "Fewer duplicate scouting trips" },
-          { display: "Hours → secs", label: "To pull together a shortlist" },
-          { value: 100, suffix: "%", label: "Of scouting history owned by the agency" },
-        ],
+        phases: ["Discover", "Prototype", "Build", "Launch"],
         stack: ["React", "TanStack Start", "Supabase"],
       },
       {
@@ -219,18 +163,7 @@ export const CLIENTS: Client[] = [
           "Validated the dashboards with leadership",
           "Now in production development",
         ],
-        timeline: [
-          { label: "Discover", detail: "Finance workflow review", days: 2, duration: "2 days" },
-          { label: "Prototype", detail: "Dashboards on real data", days: 5, duration: "1 week" },
-          { label: "Build", detail: "In progress now", days: 15, duration: "In progress" },
-        ],
-        shipped: "Prototype in 1 week",
-        metricsLabel: "Targets",
-        metrics: [
-          { display: "Quarterly → live", label: "How often leadership sees the numbers" },
-          { value: 90, suffix: "%", label: "Less time reconciling commissions" },
-          { display: "4 → 1", label: "Sources of truth" },
-        ],
+        phases: ["Discover", "Prototype", "Build"],
         stack: ["React", "TanStack Start", "Supabase"],
       },
       {
@@ -264,18 +197,7 @@ export const CLIENTS: Client[] = [
           "Built a fast, offline-friendly report flow",
           "Now rolling out to the recruitment team",
         ],
-        timeline: [
-          { label: "Discover", detail: "Ride-along with recruiters", days: 2, duration: "2 days" },
-          { label: "Prototype", detail: "iPad report flow", days: 4, duration: "4 days" },
-          { label: "Build", detail: "In progress now", days: 14, duration: "In progress" },
-        ],
-        shipped: "Prototype in 4 days",
-        metricsLabel: "Targets",
-        metrics: [
-          { value: 0, suffix: " mins", label: "Typing up reports after the game" },
-          { value: 50, suffix: "%", label: "Faster from first look to shortlist" },
-          { display: "1 place", label: "For every club contact" },
-        ],
+        phases: ["Discover", "Prototype", "Build"],
         stack: ["Next.js", "Vercel"],
       },
       {
@@ -296,7 +218,7 @@ export const CLIENTS: Client[] = [
         after: {
           title: "After",
           wins: [
-            "Structured lessons from professional keepers",
+            "Structured lessons from professional goalkeepers",
             "Upload a clip, get coach feedback in the app",
             "Live group sessions from anywhere",
           ],
@@ -304,19 +226,9 @@ export const CLIENTS: Client[] = [
         built: [
           "Shaped the concept with the agency's coaches",
           "Designed and built a working mobile prototype",
-          "Ready to test with young keepers",
+          "Ready to test with aspiring GKs",
         ],
-        timeline: [
-          { label: "Discover", detail: "Concept and audience", days: 1, duration: "1 day" },
-          { label: "Prototype", detail: "Working mobile app", days: 6, duration: "6 days" },
-        ],
-        shipped: "Concept to prototype in 1 week",
-        metricsLabel: "Targets",
-        metrics: [
-          { value: 1, suffix: " wk", label: "From idea to a prototype on a real phone" },
-          { display: "Anywhere", label: "Where a young keeper can get coached" },
-          { value: 48, suffix: " hrs", label: "Target turnaround for clip feedback" },
-        ],
+        phases: ["Discover", "Prototype"],
         stack: ["React Native", "Expo"],
       },
     ],
@@ -360,19 +272,7 @@ export const CLIENTS: Client[] = [
           "Designed the episode and series structure",
           "Built, launched and handed over a simple CMS flow",
         ],
-        timeline: [
-          { label: "Discover", detail: "Brand and content review", days: 1, duration: "1 day" },
-          { label: "Design", detail: "Editorial layouts", days: 3, duration: "3 days" },
-          { label: "Build", detail: "Portal and CMS", days: 6, duration: "6 days" },
-          { label: "Launch", detail: "Domain and go-live", days: 1, duration: "1 day" },
-        ],
-        shipped: "Brief to live in 11 days",
-        metricsLabel: "Impact",
-        metrics: [
-          { value: 11, suffix: " days", label: "From first call to live site" },
-          { value: 100, suffix: "%", label: "Owned audience channel, no algorithm" },
-          { value: 95, suffix: "+", label: "Lighthouse performance score" },
-        ],
+        phases: ["Discover", "Design", "Build", "Launch"],
         stack: ["React", "TanStack Start", "Supabase"],
       },
       {
@@ -401,20 +301,8 @@ export const CLIENTS: Client[] = [
         built: [
           "Designed a visual system around 'two sides'",
           "Built a fast, lightweight episode site",
-          "Shipped in a single week",
         ],
-        timeline: [
-          { label: "Design", detail: "Format-led identity", days: 2, duration: "2 days" },
-          { label: "Build", detail: "Episode site", days: 4, duration: "4 days" },
-          { label: "Launch", detail: "Go-live", days: 1, duration: "1 day" },
-        ],
-        shipped: "Brief to live in 1 week",
-        metricsLabel: "Impact",
-        metrics: [
-          { value: 7, suffix: " days", label: "From brief to live" },
-          { value: 1, suffix: " link", label: "For every platform the show is on" },
-          { value: 15, suffix: " min", label: "Per debate, explained on one page" },
-        ],
+        phases: ["Design", "Build", "Launch"],
         stack: ["React", "Vite", "Vercel"],
       },
     ],
@@ -424,3 +312,13 @@ export const CLIENTS: Client[] = [
 export const ALL_PROJECTS = CLIENTS.flatMap((c) =>
   c.projects.map((p) => ({ ...p, clientWho: c.who })),
 );
+
+const count = (...statuses: Status[]) =>
+  ALL_PROJECTS.filter((p) => statuses.includes(p.status)).length;
+
+// Counted from the projects above, so these can never drift from the page.
+export const HERO_STATS: Metric[] = [
+  { value: ALL_PROJECTS.length, label: "Products" },
+  { value: count("Live"), label: "Live in production today" },
+  { value: count("In development", "Prototype"), label: "In development or prototype" },
+];
