@@ -80,7 +80,8 @@ export function CountUp({ value, duration = 1400 }: { value: number; duration?: 
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / duration);
+      // A frame can be stamped earlier than t0, so never let progress go below zero.
+      const p = Math.min(1, Math.max(0, (t - t0) / duration));
       const eased = 1 - Math.pow(1 - p, 3);
       setShown(Math.round(value * eased));
       if (p < 1) raf = requestAnimationFrame(tick);
