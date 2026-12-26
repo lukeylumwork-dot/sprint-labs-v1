@@ -268,7 +268,7 @@ function Work() {
             </div>
           </div>
           <div className="foot-r">
-            © {new Date().getFullYear()} Sprint Labs Ltd
+            © {new Date().getFullYear()} Sprint Labs
             <br />
             North London, UK
           </div>
